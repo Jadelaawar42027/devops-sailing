@@ -1,15 +1,12 @@
 # Sailing Passage Go/No-Go Planner
 
-<!-- TODO(team): README wording -->
-
 Save a boat with the wind, gust and wave limits it can safely sail in, and a passage (start, end,
 planned speed). The planner pulls the marine forecast from Open-Meteo and shows every hourly
 departure in the next three days as **GO** or **NO-GO**, with the reason: which limit failed, by
 how much, and when.
 
-**Live:** UI `TODO(team): https://<sdd-3a-gN-ui>.azurestaticapps.net` ·
-API `TODO(team): https://<sdd-3a-gN-api>.<env>.azurecontainerapps.io/docs` ·
-Forecast `TODO(team): https://<sdd-3a-gN-forecast>.<env>.azurecontainerapps.io/docs`
+**Live:** UI, API (`/docs`) and Forecast (`/docs`): deployed by `cd.yml`, URL added after first
+green run.
 
 ## Architecture
 
@@ -110,13 +107,17 @@ under 1 s over 1 h) and how to pin them: [docs/monitoring/](docs/monitoring/READ
 
 ## Team
 
-<!-- TODO(team): fill in names and GitHub usernames. Roles rotate each sprint: see docs/scrum/. -->
-
-| Name | GitHub | Main areas |
+| Role | GitHub | Main areas |
 | --- | --- | --- |
-| TODO | TODO | TODO |
-| TODO | TODO | TODO |
-| TODO | TODO | TODO |
+| R1 Pipeline & Azure Lead | [Jadelaawar42027](https://github.com/Jadelaawar42027) | `infra/`, CI and CD workflows, `scripts/` (smoke tests, blue-green), Azure setup |
+| R2 Passage API | [JoseReyes999](https://github.com/JoseReyes999) | `services/api`: boats and passages CRUD, validation, migrations, data model |
+| R3 Scoring Engine | [hernach-cr](https://github.com/hernach-cr) | `services/api/app/scoring.py`, windows endpoint, scoring tests, partial-failure doc |
+| R4 Forecast/Conditions service | [AFG64](https://github.com/AFG64) | `services/forecast`: Open-Meteo client, cache, image, partial-failure script |
+| R5 Frontend | [ngonzaleze25](https://github.com/ngonzaleze25) | `ui/`: plan, boats and passages pages, API client, local nginx |
+| R6 Reliability/Docs/Scrum | [Toby2200](https://github.com/Toby2200) | `docs/monitoring` (queries, SLO), Scrum docs, README and decisions |
+
+Product Owner and Scrum Master did not rotate each sprint as the brief asks; the sprint notes say
+who did what.
 
 Scrum: [Definition of Done](docs/scrum/definition-of-done.md), sprint notes in [docs/scrum/](docs/scrum/).
 AI use: [AI_USAGE.md](AI_USAGE.md).

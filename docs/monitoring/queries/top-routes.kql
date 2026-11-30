@@ -1,4 +1,4 @@
-// Dashboard tile 4: busiest and slowest routes in the last hour.
+// Dashboard tile 7: busiest and slowest routes in the last hour.
 // Request log lines written by both services (app/logging_setup.py), one JSON object per line.
 // Works with both table names Container Apps uses (classic *_CL and the newer one).
 let Requests = union isfuzzy=true

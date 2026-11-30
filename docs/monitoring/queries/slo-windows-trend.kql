@@ -1,5 +1,6 @@
 // SLO trend: the windows SLI per 5-minute bin, with the objective drawn as a line.
-let objective_pct = 99.0; // TODO(team): keep in sync with slo-windows.kql
+// Keep objective_pct and target_ms in sync with slo-windows.kql and docs/monitoring/slo.md.
+let objective_pct = 99.0;
 let target_ms = 1000.0;
 // Request log lines written by both services (app/logging_setup.py), one JSON object per line.
 // Works with both table names Container Apps uses (classic *_CL and the newer one).

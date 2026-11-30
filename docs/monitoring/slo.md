@@ -1,6 +1,8 @@
 # Service Level Objective
 
-<!-- TODO(team): agree the target numbers below; keep queries/slo-windows*.kql in sync. -->
+Target numbers agreed by the team: 99%, under 1000 ms, over a rolling 1 hour. They are set in
+[queries/slo-windows.kql](queries/slo-windows.kql) and [queries/slo-windows-trend.kql](queries/slo-windows-trend.kql);
+change all three files together.
 
 | | |
 | --- | --- |
