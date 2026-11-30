@@ -9,8 +9,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from math import ceil
 
-# TODO(team): decide the safety margin. 0.0 = NO-GO only when a value is strictly above the
-# boat's limit (exactly at the limit is GO). 0.1 would turn NO-GO above 90% of each limit.
+# Safety margin on every limit. 0.0: NO-GO only when a value is strictly above the boat's limit,
+# so exactly at the limit is GO. (0.1 would turn NO-GO above 90% of each limit.)
 SAFETY_MARGIN = 0.0
 
 VARIABLES = (

@@ -89,7 +89,7 @@ export function showMessage(box, text, kind = "info") {
   box.hidden = !text;
 }
 
-// All times are shown in UTC, like the forecast. TODO(team): offer local time if users ask.
+// All times are shown in UTC, like the forecast.
 const DATE_FMT = new Intl.DateTimeFormat("en-GB", {
   weekday: "short",
   day: "numeric",

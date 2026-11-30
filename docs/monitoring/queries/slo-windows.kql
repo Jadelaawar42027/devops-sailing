@@ -1,6 +1,6 @@
 // SLO: 99% of GET /passages/{id}/windows requests answer successfully in under 1 s, over 1 h.
 // "Good" = status below 500 AND duration under the target. A 503 "degraded" answer is bad.
-// TODO(team): agree the SLO target numbers (objective and latency) and keep docs/monitoring/slo.md in sync.
+// Keep objective_pct and target_ms in sync with slo-windows-trend.kql and docs/monitoring/slo.md.
 let objective_pct = 99.0;
 let target_ms = 1000.0;
 let slo_window = 1h;

@@ -28,9 +28,22 @@ The dashboard is built from the saved searches. Required tiles (brief §6) are 1
 | 4 | [slo-windows.kql](queries/slo-windows.kql) | The SLO: current SLI vs objective, error budget left |
 | 5 | [slo-windows-trend.kql](queries/slo-windows-trend.kql) | SLI over time against the objective |
 | 6 | [upstream-health.kql](queries/upstream-health.kql) | Forecast service and Open-Meteo calls, failures, p95 |
-| – | [top-routes.kql](queries/top-routes.kql), [recent-errors.kql](queries/recent-errors.kql) | Troubleshooting |
+| 7 | [top-routes.kql](queries/top-routes.kql) | Busiest and slowest routes in the last hour |
+| – | [recent-errors.kql](queries/recent-errors.kql) | Troubleshooting only, not pinned |
 
-<!-- TODO(team): decide the final dashboard layout (tile order and sizes) and add a screenshot here. -->
+### Layout
+
+Three rows, read from top to bottom: traffic and health first, then the SLO, then the dependencies.
+
+| Row | Tiles, left to right |
+| --- | --- |
+| 1 | 1 requests, 2 error rate, 3 response time (the required tiles), equal width |
+| 2 | 4 SLO current value (narrow), 5 SLO trend (wide) |
+| 3 | 6 upstream health (wide), 7 top routes (narrow) |
+
+`recent-errors.kql` is not pinned; run it from the saved searches when troubleshooting.
+
+**Screenshot:** not added yet. Path once the dashboard is pinned: `docs/monitoring/dashboard.png`.
 
 To pin the tiles (one time, about 5 minutes):
 

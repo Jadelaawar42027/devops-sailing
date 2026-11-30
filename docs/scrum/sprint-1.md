@@ -1,41 +1,53 @@
 # Sprint 1 (11–18 Nov)
 
-<!-- TODO(team): fill in from the real Planning, Review and Retrospective. Do not invent anything. -->
-
 Brief's goal for this sprint: Skeleton deployed to Azure by the pipeline, then the first core feature end to end.
+
+The sprint slipped by one day and ended on 19 Nov.
 
 ## Roles
 
+The PO and Scrum Master did not rotate (see the Sprint 2 retrospective).
+
 | Role | Member |
 | --- | --- |
-| Product Owner | TODO |
-| Scrum Master | TODO |
+| Product Owner | No formal PO. R1 proposed the product idea; the scope was agreed by the whole team. |
+| Scrum Master | R6 (acted as Scrum Master in all sprints) |
 | Developers | everyone |
 
 ## Sprint Goal
 
-TODO
+Turn the proposal into a buildable plan: per-role guides, a shared API contract and a local
+skeleton, and get the pipeline deploying to Azure.
+
+Partly met: the Azure deployment was blocked waiting on the managed identity and carried into
+Sprint 2.
 
 ## Items selected at Planning
 
-Link the GitHub Project items.
+This sprint was planning only, tracked in the group chat and in meetings, not in the repository.
 
 | Item | Owner | Done? |
 | --- | --- | --- |
-| TODO | TODO | TODO |
+| No repository evidence; tracked outside the repo | – | – |
 
 ## Done
 
-TODO
+- Per-role guides written for R1–R6.
+- Shared API contract written.
+- Local build started.
 
 ## Not done (and why)
 
-TODO
+- **Skeleton deployed to Azure by the pipeline.** Blocked: the pipeline logs in to Azure with the
+  managed identity the professor provides (`sdd-3a-g6-github`, OIDC). It had not arrived yet, so the
+  deployment was carried into Sprint 2.
+- **First core feature end to end.** Not reached in this sprint; carried into Sprint 2.
+- The sprint itself slipped by one day (ended 19 Nov instead of 18 Nov).
 
 ## Review: feedback received
 
-TODO
+Not recorded.
 
 ## Retrospective agreements
 
-TODO
+Not recorded.
