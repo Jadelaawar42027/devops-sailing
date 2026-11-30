@@ -39,7 +39,7 @@ This sprint was planning only, tracked in the group chat and in meetings, not in
 ## Not done (and why)
 
 - **Skeleton deployed to Azure by the pipeline.** Blocked: the pipeline logs in to Azure with the
-  managed identity the professor provides (`sdd-3a-g6-github`, OIDC). It had not arrived yet, so the
+  managed identity the professor provides (`sdd-3a-g7-github`, OIDC). It had not arrived yet, so the
   deployment was carried into Sprint 2.
 - **First core feature end to end.** Not reached in this sprint; carried into Sprint 2.
 - The sprint itself slipped by one day (ended 19 Nov instead of 18 Nov).

@@ -53,7 +53,7 @@ plan below). Evidence: the branches of the old repository (22–23 Nov) and PR #
   below and finished on 30 Nov.
 - **First green CD run / Azure deployment** (identity arrived; GitHub variables and SQL secret still
   to set). During the sprint the deployment was blocked waiting on the professor's managed identity
-  (`sdd-3a-g6-github`, OIDC). `cd.yml` was merged on 30 Nov (PR #72); its first run on `main`
+  (`sdd-3a-g7-github`, OIDC). `cd.yml` was merged on 30 Nov (PR #72); its first run on `main`
   failed at "Check configuration" because the GitHub variables and the SQL secret are not set yet.
   So nothing meets point 3 of the [Definition of Done](definition-of-done.md) ("Deployed") yet.
 - **Azure dashboard and SLO on live traffic.** They need the deployment; the queries are ready in
