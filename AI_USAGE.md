@@ -52,11 +52,17 @@ pending (see [Sprint 2](docs/scrum/sprint-2.md)).
 
 ## R4: Forecast/Conditions service
 
-Used AI to draft and organise ideas for the forecast service: the Open-Meteo request parameters,
-how to cache forecasts in the service's own database, and timeout and retry handling. R4 wrote the
-service, the cache and the image. Verified by `services/forecast/tests/test_forecast.py` and
-`test_db.py` (migrations, retries, 503 when the database is down), by
-`scripts/partial-failure.sh`, and by review of PRs #53, #54, #60, #66 and #70.
+| Date/commit | Member | Tool | Prompt | Disposition | What changed & why | In my own words, how this works |
+|---|---|---|---|---|---|---|
+| 2026-11-24 / `forecast/deps` (#53) | Adria Fijo (R4) | ChatGPT | Summary: Plan the forecast service's database dependencies and migration setup | Accepted | Added SQLAlchemy, Alembic and pyodbc to the pinned requirements, with Alembic configuration, so the service can store cached forecasts in its own versioned database. | SQLAlchemy handles database access, pyodbc connects to SQL Server, and Alembic applies schema changes in order. The forecast service owns its cache database rather than writing to the passage API's database. |
+| 2026-11-26 / `forecast/config` (#54) | Adria Fijo (R4) | ChatGPT | Summary: Organise Open-Meteo, cache and database settings | Accepted | Added environment-based settings for the weather and marine URLs, a 4-second upstream timeout, cache lifetimes, and database connection retries. | The service reads deployment values from environment variables. Hourly forecasts stay fresh for 30 minutes and current conditions for 10 minutes; after those limits, the service tries Open-Meteo again. |
+| 2026-11-27 / `forecast/service` (#60) | Adria Fijo (R4) | ChatGPT | Summary: Structure the Open-Meteo requests, hourly merge and stale-cache fallback | Accepted | Implemented `/forecast` and `/current`, the Open-Meteo client, cache storage, migrations and the image's SQL Server driver. | Weather supplies wind and gusts; the marine API supplies waves. Hourly readings are joined by UTC time. A fresh cache entry is returned immediately; an expired entry is replaced when the upstream call succeeds, or served as stale when it fails. With no cached copy, the endpoint returns 503. |
+| 2026-11-28 / `forecast/db-tests` (#66) | Adria Fijo (R4) | ChatGPT | Summary: Check migration retries and the database-down response | Accepted | Added tests for table creation, repeatable migrations, retry exhaustion, environment-based database URLs and a 503 response when the database is unavailable. | Startup retries migrations while a paused database wakes up. If the database still fails, startup raises the error; if a request loses the database, the API responds with 503 instead of exposing a server error. |
+| 2026-11-29 / `forecast/image` (#70) | Adria Fijo (R4) | ChatGPT | Summary: Organise a repeatable partial-failure check | Accepted | Added `scripts/partial-failure.sh` to exercise local forecast and upstream failures, plus an Azure forecast outage mode. | The script checks a working baseline, introduces a failure, checks that windows respond as degraded while boat CRUD remains available, restores the service, and checks recovery. The Azure mode needs a deployed environment. |
+
+The forecast behaviour is covered by `services/forecast/tests/test_forecast.py` and `test_db.py`;
+the failure exercise is in `scripts/partial-failure.sh`. PRs #53, #54, #60, #66 and #70 were
+reviewed before merging.
 
 ## R5: Frontend
 
