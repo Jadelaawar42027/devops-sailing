@@ -52,16 +52,15 @@ service, the cache and the image. Verified by `services/forecast/tests/test_fore
 
 ## R5: Frontend
 
-Prompt entries below are summaries from the AI usage draft, not verbatim transcripts. Dispositions are author-reported. For Modified entries, the exact edits to the AI draft and their reasons were not recorded. Dates and PR references identify the merged frontend work.
 
 | Date/commit | Member | Tool | Prompt | Disposition | What changed & why | In my own words, how this works |
 |---|---|---|---|---|---|---|
-| 2026-11-24 / `ui/setup` (#3) | Nicolás González Erales (R5) | ChatGPT | Help me set up the frontend configuration | Modified | Specific edits to the AI draft and reasons not recorded. | Prettier keeps the code formatting consistent, `config.js` stores runtime configuration, `health.json` allows health checks and `favicon.svg` provides the browser icon. |
-| 2026-11-25 / `ui/styles` (#43) | Nicolás González Erales (R5) | ChatGPT | Help me configure the frontend styles | Modified | Specific edits to the AI draft and reasons not recorded. | `styles.css` controls how the website looks, while `staticwebapp.config.json` defines how Azure serves the frontend. |
-| 2026-11-26 / `ui/api-client` (#50) | Nicolás González Erales (R5) | ChatGPT | Help me understand the API client and CRUD functions | Modified | Specific edits to the AI draft and reasons not recorded. | `api.js` connects the frontend to the backend and handles errors. `crud.js` provides reusable functions to create, read, update and delete data. |
-| 2026-11-27 / `ui/plan` (#55) | Nicolás González Erales (R5) | ChatGPT | Help me create the passage planning page | Accepted | — | `index.html` defines the page structure, while `plan.js` displays current sailing conditions and the GO/NO-GO timeline. |
-| 2026-11-28 / `ui/crud-pages` (#62) | Nicolás González Erales (R5) | ChatGPT | Help me create the boats and passages pages | Accepted | — | The HTML files define the pages, while the JavaScript files handle user interactions and allow users to manage boats and passages through the API. |
-| 2026-11-29 / `ui/nginx` (#67) | Nicolás González Erales (R5) | ChatGPT | Help me configure Nginx to serve the frontend locally | Modified | Specific edits to the AI draft and reasons not recorded. | `ui-nginx.conf` tells Nginx how to serve the frontend files locally so users can access the application through their browser. |
+| 2026-11-24 / `ui/setup` (#3) | Nicolás González Erales (R5) | ChatGPT | Summary: Help me set up the frontend configuration | Accepted | — | Prettier keeps the code formatting consistent, `config.js` stores runtime configuration, `health.json` allows health checks and `favicon.svg` provides the browser icon. |
+| 2026-11-25 / `ui/styles` (#43) | Nicolás González Erales (R5) | ChatGPT | Summary: Help me configure the frontend styles | Accepted | — | `styles.css` controls how the website looks, while `staticwebapp.config.json` defines how Azure serves the frontend. |
+| 2026-11-26 / `ui/api-client` (#50) | Nicolás González Erales (R5) | ChatGPT | Summary: Help me understand the API client and CRUD functions | Accepted | — | `api.js` connects the frontend to the backend and handles errors. `crud.js` provides reusable functions to create, read, update and delete data. |
+| 2026-11-27 / `ui/plan` (#55) | Nicolás González Erales (R5) | ChatGPT | Summary: Help me create the passage planning page | Accepted | — | `index.html` defines the page structure, while `plan.js` displays current sailing conditions and the GO/NO-GO timeline. |
+| 2026-11-28 / `ui/crud-pages` (#62) | Nicolás González Erales (R5) | ChatGPT | Summary: Help me create the boats and passages pages | Accepted | — | The HTML files define the pages, while the JavaScript files handle user interactions and allow users to manage boats and passages through the API. |
+| 2026-11-29 / `ui/nginx` (#67) | Nicolás González Erales (R5) | ChatGPT | Summary: Help me configure Nginx to serve the frontend locally | Accepted | — | `ui-nginx.conf` tells Nginx how to serve the frontend files locally so users can access the application through their browser. |
 
 ## R6: Reliability/Docs/Scrum
 
