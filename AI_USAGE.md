@@ -31,12 +31,16 @@ pending (see [Sprint 2](docs/scrum/sprint-2.md)).
 
 ## R3: Scoring Engine
 
-Used AI to help organise ideas about the GO/NO-GO rule and its edge cases (exactly at the limit,
-missing forecast data, passages that end beyond the forecast) and the great-circle distance. R3
-wrote the scoring logic and recorded the forecast fixture. Verified by
-`services/api/tests/test_scoring.py` (recorded fixture with a front passing, plus edge cases) and
-`test_windows.py` (stale forecast and forecast-down cases), and by review of PRs #41, #45, #48, #57,
-#61 and #69.
+## R3: Scoring Engine
+
+| Date/commit | Member | Tool | Prompt | Disposition | What changed & why | In my own words, how this works |
+|---|---|---|---|---|---|---|
+| 2026-11-24 / `scoring/geo` (#41) | Hernán Chacón (R3) | Claude | Distance between two coordinates at sea | Accepted | — | `geo.py` has one pure function, `distance_nm`, that uses the haversine (great-circle) formula to get the distance in nautical miles between the start and end of a passage. The windows endpoint divides it by the planned speed to know how long the passage takes. |
+| 2026-11-25 / `scoring/fixture` (#45) | Hernán Chacón (R3) | Claude | A realistic forecast to test the scoring | Accepted | — | `forecast_front_passing.json` is a saved hourly forecast (wind, gusts, waves) in the same format the forecast service returns, on a day when a front passes. The scoring tests use it, so they check a realistic case without calling Open-Meteo. |
+| 2026-11-26 / `scoring/engine` (#48) | Hernán Chacón (R3) | Claude | GO/NO-GO rule and its edge cases | Accepted | — | `scoring.py` is pure functions with no network or clock. For each departure hour it checks every forecast hour until arrival against the boat's wind, gust and wave limits, taking the worst value of the start and end points. One hour over a limit makes it NO-GO, with which limit failed, by how much and when; exactly at the limit is GO, missing data is NO-GO, and a passage longer than the forecast gets no windows. `forecast_client.py` calls the forecast service with a 10 s timeout and turns any failure into one error the endpoint can handle. `test_scoring.py` covers these cases and the recorded fixture. |
+| 2026-11-27 / `docs/partial-failure` (#57) | Hernán Chacón (R3) | Claude | Structure of the partial-failure scenario | Accepted | — | `docs/partial-failure.md` explains what happens when the forecast service, Open-Meteo or the database fails, what the user sees in each case, and how to repeat the test with `scripts/partial-failure.sh`. |
+| 2026-11-28 / `scoring/windows` (#61) | Hernán Chacón (R3) | Claude | Response of the windows endpoint and degraded mode | Accepted | — | `GET /passages/{id}/windows` loads the passage and its boat, gets the forecast for the start and end points, and returns every departure hour as GO or NO-GO plus a summary (how many GO, the first GO). If the forecast service is down it answers fast with a 503 `degraded` and a clear message, while boats and passages keep working. `main.py` registers the new router and a shared HTTP client. |
+| 2026-11-29 / `scoring/windows-tests` (#69) | Hernán Chacón (R3) | Claude | Test cases for the windows endpoint | Accepted | — | `test_windows.py` uses a fake forecast service to check that windows are scored, a stale forecast is flagged, a forecast service that is down or slow gives a clear 503, CRUD keeps working meanwhile, past departures are not listed and a missing passage returns 404. |
 
 ## R4: Forecast/Conditions service
 
