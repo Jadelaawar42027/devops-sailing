@@ -5,8 +5,7 @@ planned speed). The planner pulls the marine forecast from Open-Meteo and shows 
 departure in the next three days as **GO** or **NO-GO**, with the reason: which limit failed, by
 how much, and when.
 
-**Live:** UI, API (`/docs`) and Forecast (`/docs`): deployed by `cd.yml`, URL added after first
-green run.
+**Live:** not deployed. Azure rejects our Static Web App because the shared subscription has reached its limit of Free Static Web Apps (`InvalidSkuName`, tracking IDs 682b1d14-d20d-4da7-96bf-aa83925aad22 and bbff536d-2ec2-4b90-ad73-cae24eb105e8). CI, image push, OIDC login and validation of every other resource pass. Reported to the professor. Run locally with `docker compose up --build`.
 
 ## Architecture
 
